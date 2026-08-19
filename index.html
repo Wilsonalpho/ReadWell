@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#fff7ed">
+<meta name="description" content="ReadWell — phonics word family flip books for early readers.">
+<title>ReadWell — Flip Books</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="backBtn" class="icon-btn hidden" aria-label="Go back">←</button>
+  <h1 class="brand">Read<span>Well</span></h1>
+  <button id="starsBtn" class="star-btn" aria-label="See my stickers">
+    <span class="star-face">⭐</span><span id="starCount">0</span>
+  </button>
+</header>
+
+<!-- ───────────────── Home: the box of flip books ───────────────── -->
+<main id="home" class="screen">
+  <p class="tagline">Pick a flip book and make words!</p>
+  <div id="shelf"></div>
+</main>
+
+<!-- ───────────────── The flip book ───────────────── -->
+<main id="book" class="screen hidden">
+  <div id="gameBar" class="game-bar hidden">
+    <button id="hearAgain" class="hear-again">🔊 Find this word</button>
+    <span id="gameScore" class="game-score"></span>
+  </div>
+
+  <div class="book-stage">
+    <button id="prevBtn" class="flip-arrow" aria-label="Previous word">▲</button>
+
+    <div id="flipbook" class="flipbook">
+      <div class="spiral" aria-hidden="true"></div>
+      <div class="pages">
+        <div class="page left">
+          <div id="flap" class="flap">
+            <div id="picture" class="picture">🐱</div>
+            <div id="onset" class="letters onset">c</div>
+          </div>
+        </div>
+        <div class="page right">
+          <div class="tab" id="tab">-at</div>
+          <div id="rime" class="letters rime">at</div>
+        </div>
+      </div>
+      <button id="wordBtn" class="word-hit" aria-label="Say the word"></button>
+    </div>
+
+    <button id="nextBtn" class="flip-arrow" aria-label="Next word">▼</button>
+  </div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <div class="controls">
+    <button id="sayBtn" class="btn big">🔊 Say it</button>
+    <button id="soundBtn" class="btn big ghost">🐢 Sound it out</button>
+  </div>
+  <div class="controls">
+    <button id="gameBtn" class="btn play">🎯 Play a game</button>
+  </div>
+  <p id="hint" class="hint">Tap the word, or press ▲ ▼ to flip.</p>
+</main>
+
+<!-- ───────────────── Sticker book ───────────────── -->
+<main id="stickers" class="screen hidden">
+  <p class="tagline" id="stickerTagline">Words I can read!</p>
+  <div id="stickerSheet"></div>
+</main>
+
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

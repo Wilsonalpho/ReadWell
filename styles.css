@@ -1,0 +1,423 @@
+/* ReadWell — a chunky, high-contrast look built for six-year-old fingers.
+   Everything tappable is at least 56px; nothing depends on reading UI text. */
+
+:root {
+  --bg: #fff7ed;
+  --ink: #1f2937;
+  --paper: #ffffff;
+  --shadow: 0 10px 0 rgba(0, 0, 0, .12);
+  --accent: #2563eb;
+  --family: #2563eb;      /* recoloured per flip book */
+  --radius: 26px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left);
+}
+
+.hidden { display: none !important; }
+
+/* ── Top bar ───────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.brand {
+  flex: 1;
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: #f97316;
+}
+.brand span { color: var(--accent); }
+
+.icon-btn, .star-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .15);
+  transition: transform .08s ease;
+}
+.icon-btn:active, .star-btn:active, .btn:active, .flip-arrow:active { transform: translateY(3px); }
+
+.icon-btn {
+  width: 56px; height: 56px;
+  font-size: 30px; line-height: 1;
+  background: #fff; color: var(--ink);
+}
+
+.star-btn {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 56px; padding: 0 18px;
+  font-size: 24px;
+  background: #fde68a; color: #7c2d12;
+}
+.star-face { font-size: 26px; }
+.star-btn.pop { animation: pop .45s ease; }
+@keyframes pop { 40% { transform: scale(1.3) rotate(-6deg); } }
+
+.tagline {
+  margin: 2px 16px 14px;
+  font-size: 22px;
+  color: #7c2d12;
+  text-align: center;
+}
+
+/* ── Home: the box of flip books ───────────────────────── */
+#shelf { padding: 0 12px 30px; }
+
+.level {
+  margin-bottom: 22px;
+}
+.level h2 {
+  margin: 0 6px 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #92400e;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.level h2 small { font-size: 15px; font-weight: 600; color: #b45309; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 12px;
+}
+
+.tab-card {
+  position: relative;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: #fff;
+  background: var(--c);
+  border-radius: 18px 18px 18px 6px;
+  padding: 14px 10px 12px;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+  transition: transform .08s ease;
+}
+.tab-card:active { transform: translateY(4px); }
+.tab-card .rime-name { font-size: 34px; font-weight: 800; line-height: 1; }
+.tab-card .peek { font-size: 24px; letter-spacing: -2px; }
+.tab-card .done {
+  position: absolute; top: 6px; right: 8px;
+  font-size: 14px; font-weight: 800;
+  background: rgba(255, 255, 255, .9); color: #92400e;
+  border-radius: 999px; padding: 2px 8px;
+}
+
+/* ── The flip book ─────────────────────────────────────── */
+.book-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+}
+
+.flip-arrow {
+  border: none;
+  cursor: pointer;
+  width: 62px; height: 92px;
+  border-radius: 20px;
+  font-size: 34px;
+  background: #fff;
+  color: var(--family);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .15);
+  flex: none;
+}
+
+.flipbook {
+  position: relative;
+  width: min(430px, 100%);
+  background: var(--family);
+  border-radius: var(--radius);
+  padding: 26px 12px 14px;
+  box-shadow: var(--shadow);
+}
+
+.spiral {
+  position: absolute;
+  top: 8px; left: 16px; right: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+.spiral::before, .spiral::after { content: none; }
+.spiral {
+  background-image: radial-gradient(circle at 50% 50%, #e5e7eb 0 42%, transparent 44%);
+  background-size: 30px 16px;
+  background-repeat: repeat-x;
+  right: 104px;                      /* leave room for the family tab */
+}
+
+.pages {
+  display: flex;
+  gap: 4px;
+  perspective: 1100px;
+}
+
+.page {
+  flex: 1 1 50%;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 10px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 22px;
+  position: relative;
+}
+.page.left { border-radius: 12px 4px 4px 12px; }
+.page.right { border-radius: 4px 12px 12px 4px; align-items: flex-start; padding-left: 8px; }
+.page.right .rime { margin-top: 84px; }   /* matches the picture slot on the left */
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border-radius: 12px 4px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 8px 22px;
+  transform-origin: top center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.picture {
+  font-size: 68px;
+  line-height: 1;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.letters {
+  font-size: 84px;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+.onset { color: #111827; padding-right: 4px; }
+.rime { color: var(--family); }
+.letters.lit { animation: lit .5s ease; }
+@keyframes lit {
+  50% { transform: scale(1.18); filter: drop-shadow(0 0 12px rgba(250, 204, 21, .9)); }
+}
+
+.page.right .tab {
+  position: absolute;
+  top: -22px; right: 8px;
+  background: var(--family);
+  color: #fff;
+  font-size: 20px; font-weight: 800;
+  padding: 2px 14px 4px;
+  border-radius: 10px 10px 0 0;
+}
+
+/* One giant invisible hit target over the whole word. */
+.word-hit {
+  position: absolute; inset: 26px 12px 14px;
+  background: transparent; border: none; cursor: pointer;
+}
+
+.flip-out-up   { animation: flipOutUp .17s ease-in forwards; }
+.flip-in-up    { animation: flipInUp .19s ease-out; }
+.flip-out-down { animation: flipOutDown .17s ease-in forwards; }
+.flip-in-down  { animation: flipInDown .19s ease-out; }
+@keyframes flipOutUp   { to   { transform: rotateX(-95deg); } }
+@keyframes flipInUp    { from { transform: rotateX(88deg); } }
+@keyframes flipOutDown { to   { transform: rotateX(88deg); } }
+@keyframes flipInDown  { from { transform: rotateX(-95deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-out-up, .flip-in-up, .flip-out-down, .flip-in-down { animation-duration: .01s; }
+}
+
+/* ── Buttons under the book ────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 10px 14px 0;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 24px;
+  padding: 14px 22px;
+  min-height: 62px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .18);
+  transition: transform .08s ease;
+}
+.btn.big { flex: 1 1 180px; max-width: 260px; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.btn.play { background: #16a34a; }
+
+.hint {
+  text-align: center;
+  color: #a16207;
+  font-size: 15px;
+  margin: 14px 0 6px;
+}
+
+.feedback {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  min-height: 34px;
+  color: #16a34a;
+  padding-top: 6px;
+}
+.feedback.oops { color: #dc2626; }
+
+.shake { animation: shake .4s ease; }
+@keyframes shake {
+  25% { transform: translateX(-9px); } 50% { transform: translateX(9px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* ── Game bar ──────────────────────────────────────────── */
+.game-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 14px 8px;
+  padding: 8px 10px;
+  background: #dcfce7;
+  border-radius: 18px;
+}
+.hear-again {
+  flex: 1;
+  border: none; cursor: pointer;
+  font-family: inherit; font-weight: 800; font-size: 20px;
+  min-height: 56px;
+  border-radius: 14px;
+  background: #16a34a; color: #fff;
+}
+.game-score { font-size: 20px; color: #166534; padding-right: 6px; }
+
+/* ── Sticker book ──────────────────────────────────────── */
+#stickerSheet { padding: 0 12px 30px; }
+
+.empty-note {
+  text-align: center;
+  font-size: 19px;
+  color: #a16207;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 16px;
+  margin: 0 0 18px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.sticker {
+  background: #fff;
+  border: 3px solid var(--c, #e5e7eb);
+  border-radius: 18px;
+  padding: 10px 4px 8px;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .1);
+}
+.sticker .em { font-size: 34px; line-height: 1.1; }
+.sticker .tx { font-size: 21px; font-weight: 800; color: var(--c, #1f2937); }
+
+.progress-title {
+  margin: 4px 6px 10px;
+  font-size: 20px; font-weight: 800;
+  color: #92400e;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  min-height: 58px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .08);
+}
+.pr-name { font-size: 22px; font-weight: 800; color: var(--c); min-width: 62px; text-align: left; }
+.pr-bar {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+.pr-bar i { display: block; height: 100%; background: var(--c); border-radius: 999px; }
+.pr-count { font-size: 17px; color: #6b7280; min-width: 46px; text-align: right; }
+
+/* ── Confetti ──────────────────────────────────────────── */
+.confetti {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+.confetti span {
+  position: absolute;
+  font-size: 28px;
+  animation: fall 1.5s linear forwards;
+}
+@keyframes fall {
+  from { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+  to   { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
+@media (min-width: 700px) {
+  .flipbook { width: 560px; padding: 30px 16px 18px; }
+  .page { min-height: 300px; }
+  .letters { font-size: 104px; }
+  .picture { font-size: 84px; height: 100px; }
+  .page.right .rime { margin-top: 100px; }
+}

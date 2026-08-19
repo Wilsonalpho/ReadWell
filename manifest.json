@@ -1,0 +1,14 @@
+{
+  "name": "ReadWell — Word Family Flip Books",
+  "short_name": "ReadWell",
+  "description": "Flip the letters, build the word, learn to read.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7ed",
+  "theme_color": "#fff7ed",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
