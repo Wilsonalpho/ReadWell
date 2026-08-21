@@ -108,16 +108,20 @@
   };
   const CLUSTER_SOUND = {
     ch: 'chuh', sh: 'shhh', th: 'thh', wh: 'wuh', qu: 'kwuh',
-    kn: 'nnn', ph: 'fff',
+    kn: 'nnn', ph: 'fff', sch: 'sk',
   };
   const RIME_SOUND = {
     ay: 'ayy', ake: 'ayk', ice: 'ice', ine: 'ine', ail: 'ale',
     eep: 'eep', ing: 'ing', ell: 'ell', ick: 'ick', ock: 'ock',
-    uck: 'uck', and: 'and',
+    uck: 'uck', and: 'and', ain: 'ane', ight: 'ite', ee: 'eee',
+    ool: 'oool', oon: 'oon', oat: 'oat',
   };
 
   function onsetSound(on) {
     if (CLUSTER_SOUND[on]) return CLUSTER_SOUND[on];
+    // A flap holding a whole syllable ("ball" in balloon) is read as a word;
+    // blends never contain a vowel, so this test separates the two cleanly.
+    if (/[aeiou]/.test(on)) return on;
     // Blends: sound each letter, but keep known digraphs whole (e.g. "shr").
     const parts = [];
     for (let i = 0; i < on.length; i++) {
@@ -184,8 +188,8 @@
     document.documentElement.style.setProperty('--family', family.color);
     el.tab.textContent = '-' + family.rime;
     el.rime.textContent = family.rime;
-    paintFlap();
     show('book');
+    paintFlap();   // must run after the screen is visible, or it measures zero
   }
 
   const currentWord = () => state.family.words[state.wordIndex];

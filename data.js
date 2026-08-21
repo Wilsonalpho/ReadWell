@@ -11,6 +11,7 @@ const LEVELS = [
   { id: 5, name: 'Short e', hint: '' },
   { id: 6, name: 'Big endings', hint: 'Two letters at the end' },
   { id: 7, name: 'Magic e & long sounds', hint: 'Sneaky long vowels' },
+  { id: 8, name: 'Vowel teams', hint: 'Two vowels working together' },
 ];
 
 const FAMILIES = [
@@ -183,6 +184,45 @@ const FAMILIES = [
     { on: 's', emoji: '🗣️' }, { on: 'w', emoji: '🛣️' }, { on: 'm', emoji: '🌷' },
     { on: 'cl', emoji: '🧱' }, { on: 'pl', emoji: '🧸' }, { on: 'tr', emoji: '🍽️' },
     { on: 'st', emoji: '🏠' }, { on: 'gr', emoji: '🐘' },
+  ]},
+
+  { rime: 'ain', level: 8, color: '#0ea5e9', words: [
+    { on: 'r', emoji: '🌧️' }, { on: 'tr', emoji: '🚂' }, { on: 'ch', emoji: '⛓️' },
+    { on: 'br', emoji: '🧠' }, { on: 'gr', emoji: '🌾' }, { on: 'pl', emoji: '📄' },
+    { on: 'm', emoji: '⭐' }, { on: 'st', emoji: '🟤' }, { on: 'dr', emoji: '🚿' },
+  ]},
+  { rime: 'eat', level: 8, color: '#14b8a6', words: [
+    { on: 'm', emoji: '🥩' }, { on: 's', emoji: '💺' }, { on: 'b', emoji: '🥁' },
+    { on: 'h', emoji: '🔥' }, { on: 'n', emoji: '✨' }, { on: 'tr', emoji: '🍬' },
+    { on: 'wh', emoji: '🌾' },
+  ]},
+  { rime: 'eed', level: 8, color: '#10b981', words: [
+    { on: 's', emoji: '🌱' }, { on: 'f', emoji: '🍽️' }, { on: 'n', emoji: '🙏' },
+    { on: 'w', emoji: '🌿' }, { on: 'sp', emoji: '🏎️' }, { on: 'r', emoji: '🪈' },
+  ]},
+  { rime: 'ee', level: 8, color: '#22c55e', words: [
+    { on: 'b', emoji: '🐝' }, { on: 's', emoji: '👀' }, { on: 'tr', emoji: '🌳' },
+    { on: 'thr', emoji: '3️⃣' }, { on: 'kn', emoji: '🦵' }, { on: 'fr', emoji: '🆓' },
+    { on: 'fl', emoji: '🏃' },
+  ]},
+  { rime: 'oat', level: 8, color: '#f59e0b', words: [
+    { on: 'b', emoji: '⛵' }, { on: 'c', emoji: '🧥' }, { on: 'g', emoji: '🐐' },
+    { on: 'fl', emoji: '🎈' }, { on: 'thr', emoji: '🗣️' }, { on: 'm', emoji: '🏰' },
+  ]},
+  { rime: 'ight', level: 8, color: '#6366f1', words: [
+    { on: 'l', emoji: '💡' }, { on: 'n', emoji: '🌙' }, { on: 'r', emoji: '➡️' },
+    { on: 's', emoji: '👁️' }, { on: 'm', emoji: '💪' }, { on: 'f', emoji: '🥊' },
+    { on: 't', emoji: '🤏' }, { on: 'br', emoji: '☀️' }, { on: 'fl', emoji: '✈️' },
+    { on: 'kn', emoji: '🛡️' },
+  ]},
+  { rime: 'ool', level: 8, color: '#3b82f6', words: [
+    { on: 'c', emoji: '🧊' }, { on: 'p', emoji: '🏊' }, { on: 't', emoji: '🔧' },
+    { on: 'sch', emoji: '🏫' }, { on: 'st', emoji: '🪑' }, { on: 'dr', emoji: '💧' },
+    { on: 'sp', emoji: '🧵' },
+  ]},
+  { rime: 'oon', level: 8, color: '#8b5cf6', words: [
+    { on: 'm', emoji: '🌙' }, { on: 's', emoji: '⏳' }, { on: 'sp', emoji: '🥄' },
+    { on: 'n', emoji: '🕛' }, { on: 'ball', emoji: '🎈' }, { on: 'cart', emoji: '📺' },
   ]},
 ];
 

@@ -9,9 +9,9 @@ no ads, works offline.
 
 ## What's inside
 
-- **32 flip books** (`-at`, `-in`, `-ock`, `-ake`, …) grouped into 7 levels, from
-  short-`a` CVC words up to magic-`e` and long vowels — 280+ real words, each
-  with a picture.
+- **40 flip books** (`-at`, `-in`, `-ock`, `-ake`, `-ight`, …) grouped into 8
+  levels, from short-`a` CVC words through magic-`e` to vowel teams — 327 real
+  words, each with a picture.
 - **Flip** with the big ▲ ▼ buttons, a swipe, or the arrow keys.
 - **🔊 Say it** — reads the word aloud.
 - **🐢 Sound it out** — says the beginning sound, then the ending, then blends
