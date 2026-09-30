@@ -1,0 +1,15 @@
+# Static site — nothing to build, the folder is the site.
+[build]
+  publish = "."
+
+# The service worker must never be served stale, or an old cached copy of the
+# app keeps serving itself after a deploy.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
